@@ -33,11 +33,10 @@ jobs:
           fi
 
           cat > "$PROJECT_DIR/Dockerfile" <<'DOCKERFILE'
-          FROM --platform=linux/arm64 ubuntu:24.04
+          FROM ubuntu:24.04
           ENV DEBIAN_FRONTEND=noninteractive
           RUN apt-get update \
            && apt-get install -y --no-install-recommends g++ make pkg-config zip libsdl2-dev \
-           && ln -s /usr/bin/g++ /usr/bin/aarch64-linux-gnu-g++ \
            && rm -rf /var/lib/apt/lists/*
           WORKDIR /src
           DOCKERFILE
