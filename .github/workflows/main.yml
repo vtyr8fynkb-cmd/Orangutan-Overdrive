@@ -17,7 +17,7 @@ jobs:
 
       - name: Build ARM64 NextUI package
         run: |
-                 if [ -f Dockerfile ]; then
+          if [ -f Dockerfile ]; then
             PROJECT_DIR=.
           elif [ -f OrangutanOverdrive/Dockerfile ]; then
             PROJECT_DIR=OrangutanOverdrive
@@ -33,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: OrangutanOverdrive-NextUI
-          path: dist/OrangutanOverdrive-NextUI.zip
+          path: '**/dist/OrangutanOverdrive-NextUI.zip'
           if-no-files-found: error
