@@ -1,0 +1,28 @@
+name: Build NextUI Brick package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out game source
+        uses: actions/checkout@v4
+
+      - name: Build ARM64 NextUI package
+        run: |
+          docker build --platform linux/amd64 -t orangutan-overdrive-builder .
+          docker run --rm --platform linux/amd64 -v "$PWD:/src" -w /src orangutan-overdrive-builder make package
+
+      - name: Upload installable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangutanOverdrive-NextUI
+          path: dist/OrangutanOverdrive-NextUI.zip
+          if-no-files-found: error
