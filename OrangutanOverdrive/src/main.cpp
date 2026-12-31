@@ -56,7 +56,7 @@ Glyph glyph(char c){
     case '9':return{14,17,17,15,1,1,14}; case ':':return{0,4,4,0,4,4,0}; case '.':return{0,0,0,0,0,6,6};
     case ',':return{0,0,0,0,4,4,8}; case '-':return{0,0,0,31,0,0,0}; case '+':return{0,4,4,31,4,4,0};
     case '/':return{1,2,2,4,8,8,16}; case '!':return{4,4,4,4,4,0,4}; case '?':return{14,17,1,2,4,0,4};
-    case ''':return{4,4,2,0,0,0,0}; case '(':return{2,4,8,8,8,4,2}; case ')':return{8,4,2,2,2,4,8};
+    case '\'':return{4,4,2,0,0,0,0}; case '(':return{2,4,8,8,8,4,2}; case ')':return{8,4,2,2,2,4,8};
     case '%':return{17,2,4,8,17,0,0}; case '&':return{12,18,20,8,21,18,13}; case '_':return{0,0,0,0,0,0,31};
     case ' ':return blank; default:return blank;
     }
