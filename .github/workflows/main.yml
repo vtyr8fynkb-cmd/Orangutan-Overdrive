@@ -17,8 +17,17 @@ jobs:
 
       - name: Build ARM64 NextUI package
         run: |
-          docker build --platform linux/amd64 -t orangutan-overdrive-builder .
-          docker run --rm --platform linux/amd64 -v "$PWD:/src" -w /src orangutan-overdrive-builder make package
+                 if [ -f Dockerfile ]; then
+            PROJECT_DIR=.
+          elif [ -f OrangutanOverdrive/Dockerfile ]; then
+            PROJECT_DIR=OrangutanOverdrive
+          else
+            echo "Could not find Dockerfile. Repository files:"
+            ls -la
+            exit 1
+          fi
+          docker build --platform linux/amd64 -t orangutan-overdrive-builder "$PROJECT_DIR"
+          docker run --rm --platform linux/amd64 -v "$PWD/$PROJECT_DIR:/src" -w /src orangutan-overdrive-builder make package
 
       - name: Upload installable ZIP
         uses: actions/upload-artifact@v4
