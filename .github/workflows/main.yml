@@ -15,6 +15,11 @@ jobs:
       - name: Check out game source
         uses: actions/checkout@v4
 
+      - name: Enable ARM64 container support
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
       - name: Build ARM64 NextUI package
         run: |
           if [ -f Dockerfile ]; then
@@ -28,26 +33,17 @@ jobs:
           fi
 
           cat > "$PROJECT_DIR/Dockerfile" <<'DOCKERFILE'
-          FROM ubuntu:24.04
+          FROM --platform=linux/arm64 ubuntu:24.04
           ENV DEBIAN_FRONTEND=noninteractive
-          RUN dpkg --add-architecture arm64 \
-           && sed -i '/^URIs:/i Architectures: amd64' /etc/apt/sources.list.d/ubuntu.sources \
-           && printf '%s\n' \
-              'Types: deb' \
-              'URIs: http://ports.ubuntu.com/ubuntu-ports/' \
-              'Suites: noble noble-updates noble-security noble-backports' \
-              'Components: main universe restricted multiverse' \
-              'Architectures: arm64' \
-              'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' \
-              > /etc/apt/sources.list.d/arm64.sources \
-           && apt-get update \
-           && apt-get install -y --no-install-recommends g++-aarch64-linux-gnu make pkg-config zip libsdl2-dev:arm64 \
+          RUN apt-get update \
+           && apt-get install -y --no-install-recommends g++ make pkg-config zip libsdl2-dev \
+           && ln -s /usr/bin/g++ /usr/bin/aarch64-linux-gnu-g++ \
            && rm -rf /var/lib/apt/lists/*
           WORKDIR /src
           DOCKERFILE
 
-          docker build --platform linux/amd64 -t orangutan-overdrive-builder "$PROJECT_DIR"
-          docker run --rm --platform linux/amd64 -v "$PWD/$PROJECT_DIR:/src" -w /src orangutan-overdrive-builder make package
+          docker build --platform linux/arm64 -t orangutan-overdrive-builder "$PROJECT_DIR"
+          docker run --rm --platform linux/arm64 -v "$PWD/$PROJECT_DIR:/src" -w /src orangutan-overdrive-builder make package
 
       - name: Upload installable ZIP
         uses: actions/upload-artifact@v4
